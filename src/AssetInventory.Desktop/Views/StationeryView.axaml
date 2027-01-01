@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             x:Class="AssetInventory.Desktop.Views.StationeryView"
+             x:DataType="vm:StationeryViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" Margin="0,0,4,12">
+            <Border Classes="glass-card" Padding="18">
+                <StackPanel Spacing="10">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                               Text="Добавить новый вид бумаги" />
+                    <Grid ColumnDefinitions="*,130,105,180,90,90,Auto" ColumnSpacing="8">
+                        <TextBox Grid.Column="0" Watermark="Название бумаги (напр. Бумага А3 80г/м²)" Text="{Binding Dashboard.NewPaperTypeName}" />
+                        <TextBox Grid.Column="1" Watermark="Артикул" Text="{Binding Dashboard.NewPaperSku}" />
+                        <TextBox Grid.Column="2" Watermark="Ед." Text="{Binding Dashboard.NewPaperUnit}" />
+                        <TextBox Grid.Column="3" Watermark="Склад" Text="{Binding Dashboard.NewPaperZone}" />
+                        <TextBox Grid.Column="4" Watermark="Кол-во" Text="{Binding Dashboard.NewPaperQuantity}" />
+                        <TextBox Grid.Column="5" Watermark="Мин." Text="{Binding Dashboard.NewPaperMinQuantity}" />
+                        <Button Grid.Column="6" Classes="glass-btn" Content="Добавить" Command="{Binding Dashboard.AddPaperTypeCommand}" />
+                    </Grid>
+                    <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding Dashboard.StationeryStatusMessage}" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="glass-card" Padding="18">
+                <StackPanel Spacing="8">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                               Text="Наличие канцелярии на заводе" />
+
+                    <!-- Шапка таблицы -->
+                    <Border Classes="table-header" Padding="12,9">
+                        <Grid ColumnDefinitions="115,120,*,82,72,92,165,104">
+                            <TextBlock Grid.Column="0" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Артикул" />
+                            <TextBlock Grid.Column="1" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Тип" />
+                            <TextBlock Grid.Column="2" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Наименование" />
+                            <TextBlock Grid.Column="3" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Кол-во" />
+                            <TextBlock Grid.Column="4" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Ед." />
+                            <TextBlock Grid.Column="5" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Статус" />
+                            <TextBlock Grid.Column="6" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Склад" />
+                            <TextBlock Grid.Column="7" FontWeight="SemiBold" FontSize="12" Foreground="#4A5B73" Text="Операции" HorizontalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Dashboard.StationeryStocks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StationeryStockRow" x:CompileBindings="False">
+                                <Border Classes="glass-pill" Padding="12,9" Margin="0,0,0,6">
+                                    <Grid ColumnDefinitions="115,120,*,82,72,92,165,104" VerticalAlignment="Center">
+                                        <TextBlock Grid.Column="0" Foreground="#141C2B" Text="{Binding Sku}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Foreground="#55627A" Text="{Binding TypeName}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Foreground="#141C2B" Text="{Binding ItemName}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding Quantity}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Foreground="#55627A" Text="{Binding Unit}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="5" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding StockStatus}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="6" Foreground="#55627A" Text="{Binding Warehouse}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="7" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                            <Button Classes="glass-btn" MinWidth="34" Padding="0,3" HorizontalContentAlignment="Center" Content="+"
+                                                    Command="{Binding $parent[UserControl].DataContext.Dashboard.ReceiveOneStationeryCommand}"
+                                                    CommandParameter="{Binding}" />
+                                            <Button Classes="glass-btn" MinWidth="34" Padding="0,3" HorizontalContentAlignment="Center" Content="-"
+                                                    Command="{Binding $parent[UserControl].DataContext.Dashboard.ConsumeOneStationeryCommand}"
+                                                    CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             xmlns:models="using:AssetInventory.Desktop.Models"
+             x:Class="AssetInventory.Desktop.Views.SyncSettingsView"
+             x:DataType="vm:SyncSettingsViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" Margin="0,0,4,12">
+
+            <Border Classes="glass-card" Padding="18">
+                <StackPanel Spacing="12">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                               Text="Тестовый тикет поддержки (сотрудники из AllarantoTestDb)" />
+
+                    <ComboBox HorizontalAlignment="Stretch"
+                              ItemsSource="{Binding Dashboard.Employees}"
+                              SelectedItem="{Binding Dashboard.SelectedTicketEmployee}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:EmployeeRecord">
+                                <TextBlock Text="{Binding DisplayTitle}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Grid ColumnDefinitions="180,140,220,*" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Dashboard.TicketDeviceTypes}" SelectedItem="{Binding Dashboard.TicketDeviceType}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Dashboard.TicketTargetInventories}" SelectedItem="{Binding Dashboard.TicketTargetInventory}" />
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding Dashboard.TicketSymptomOptions}" SelectedItem="{Binding Dashboard.TicketSymptom}" />
+                        <ComboBox Grid.Column="3" ItemsSource="{Binding Dashboard.TicketDetailOptions}" SelectedItem="{Binding Dashboard.TicketDetailOption}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,200,Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding Dashboard.TicketPreviewRepairPlace}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Dashboard.RepairWorkflowOptions}" SelectedItem="{Binding Dashboard.TicketReviewStatus}" />
+                        <Button Grid.Column="2" Classes="glass-btn" Content="Создать тикет" Command="{Binding Dashboard.SubmitSupportTicketCommand}" />
+                    </Grid>
+
+                    <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding Dashboard.TicketStatusMessage}" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AssetInventory.Application/AssetInventory.Application.csproj" />
+    <Project Path="src/AssetInventory.Desktop/AssetInventory.Desktop.csproj" Id="3d00407f-ed22-4c04-8f1a-ac4b24794e0e" />
+    <Project Path="src/AssetInventory.Domain/AssetInventory.Domain.csproj" />
+    <Project Path="src/AssetInventory.Infrastructure/AssetInventory.Infrastructure.csproj" Id="958b2e80-319e-4335-8af8-de12a3cdc4af" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AssetInventory.Application.Tests/AssetInventory.Application.Tests.csproj" Id="3b57e7b7-497b-41b5-8ad5-0d36b68520db" />
+    <Project Path="tests/AssetInventory.Domain.Tests/AssetInventory.Domain.Tests.csproj" Id="b6236007-3323-47c1-ada3-98d18ae1a605" />
+  </Folder>
+</Solution>

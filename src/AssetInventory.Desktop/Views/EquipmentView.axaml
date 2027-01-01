@@ -1,0 +1,575 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             xmlns:models="using:AssetInventory.Desktop.Models"
+             x:Class="AssetInventory.Desktop.Views.EquipmentView"
+             x:DataType="vm:EquipmentViewModel"
+             Focusable="True">
+
+    <UserControl.Styles>
+        <Style Selector="Expander.flat-expander">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Expander.flat-expander /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="2,2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Expander.flat-expander /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="Border.model-subgroup-card">
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Background" Value="#F4F7FC" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="Border.unit-row-card">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style Selector="Border.pc-section-card">
+            <Setter Property="Background" Value="#F7F9FC" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+
+        <Style Selector="Border.pc-slot-row">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid x:Name="MainContentGrid" Classes.blurred="{Binding Dashboard.IsWriteOffOverlayOpen}">
+            <Grid.Styles>
+                <Style Selector="Grid#MainContentGrid">
+                    <Setter Property="Effect">
+                        <BlurEffect Radius="0" />
+                    </Setter>
+                </Style>
+                <Style Selector="Grid#MainContentGrid.blurred">
+                    <Setter Property="Effect">
+                        <BlurEffect Radius="7" />
+                    </Setter>
+                </Style>
+            </Grid.Styles>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="14" Margin="0,0,4,12">
+
+                    <Border Classes="glass-card" Padding="18">
+                        <StackPanel Spacing="10">
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                                       Text="Добавить единицу оргтехники" />
+
+                            <Grid ColumnDefinitions="240,150,150,*,Auto" ColumnSpacing="8">
+                                <ComboBox Grid.Column="0" HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding Dashboard.EquipmentGroups}"
+                                          SelectedItem="{Binding Dashboard.SelectedEquipmentGroup}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:EquipmentGroupRow">
+                                            <TextBlock Text="{Binding TemplateName}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBox Grid.Column="1" IsReadOnly="True"
+                                         Text="{Binding Dashboard.UnitInventoryNumber}" />
+
+                                <TextBox Grid.Column="2" Watermark="Серийный №"
+                                         Text="{Binding Dashboard.UnitSerialNumber}" />
+
+                                <ComboBox Grid.Column="3" HorizontalAlignment="Stretch"
+                                          IsVisible="{Binding Dashboard.IsModelRequired}"
+                                          ItemsSource="{Binding Dashboard.SelectedEquipmentGroup.Models}"
+                                          SelectedItem="{Binding Dashboard.SelectedEquipmentModel}" />
+
+                                <Button Grid.Column="4" Classes="glass-btn" Content="+ Добавить"
+                                        Command="{Binding Dashboard.AddEquipmentUnitCommand}" />
+                            </Grid>
+
+                            <Border Background="#F7F9FC" CornerRadius="14" Padding="12"
+                                    BorderBrush="Transparent" BorderThickness="0">
+                                <StackPanel Spacing="8">
+                                    <Grid ColumnDefinitions="190,190,*,Auto,Auto" ColumnSpacing="8">
+                                        <ComboBox Grid.Column="0" HorizontalAlignment="Stretch"
+                                                  ItemsSource="{Binding Dashboard.BuildingOptions}"
+                                                  SelectedItem="{Binding Dashboard.NewUnitBuilding}" />
+
+                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                                  IsEnabled="{Binding Dashboard.CanSelectNewUnitRoom}"
+                                                  ItemsSource="{Binding Dashboard.RoomOptions}"
+                                                  SelectedItem="{Binding Dashboard.NewUnitRoom}" />
+
+                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                                  IsEnabled="{Binding !Dashboard.AssignToWarehouse}"
+                                                  PlaceholderText="Сотрудник (—)"
+                                                  ItemsSource="{Binding Dashboard.Employees}"
+                                                  SelectedItem="{Binding Dashboard.SelectedEmployee}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="models:EmployeeRecord">
+                                                    <TextBlock Text="{Binding DisplayTitle}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <CheckBox Grid.Column="3" Content="Склад"
+                                                  IsChecked="{Binding Dashboard.AssignToWarehouse}"
+                                                  VerticalAlignment="Center" />
+
+                                        <Button Grid.Column="4" Classes="glass-btn" Content="Очистить"
+                                                Command="{Binding Dashboard.ClearLocationSelectionCommand}" />
+                                    </Grid>
+
+                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="12"
+                                            IsVisible="{Binding Dashboard.IsPcAssemblySelection}">
+                                        <StackPanel Spacing="10">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <TextBlock Grid.Column="0" FontWeight="SemiBold" Foreground="#141C2B" VerticalAlignment="Center"
+                                                           Text="Сборка ПК — комплектующие из «Акты и ревизия»" />
+                                                <Button Grid.Column="1" Classes="glass-btn" Content="Обновить из актов"
+                                                        Command="{Binding Dashboard.RefreshPcCatalogCommand}" />
+                                            </Grid>
+
+                                            <Border Classes="pc-section-card">
+                                                <StackPanel Spacing="6">
+                                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#55627A" Text="Основа системного блока" />
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="MOT: Плата" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="MOT: Материнская плата"
+                                                                  ItemsSource="{Binding Dashboard.DocumentMotherboards}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyBoard}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailableBoardUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyBoardUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="CPU: Процессор" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="CPU: Процессор"
+                                                                  ItemsSource="{Binding Dashboard.DocumentProcessors}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyCpu}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailableCpuUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyCpuUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="PSU: Блок питания" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="PSU: Блок питания"
+                                                                  ItemsSource="{Binding Dashboard.DocumentPowerSupplies}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyPsu}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailablePsuUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyPsuUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="OS: Система" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="OS: Операционная система"
+                                                                  ItemsSource="{Binding Dashboard.DocumentOperatingSystems}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyOs}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailableOsUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyOsUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Classes="pc-section-card">
+                                                <StackPanel Spacing="6">
+                                                    <Grid ColumnDefinitions="*,Auto">
+                                                        <TextBlock Grid.Column="0" FontSize="12" FontWeight="SemiBold" Foreground="#55627A" Text="Накопители (по разъёмам и типам материнской платы)" />
+                                                        <TextBlock Grid.Column="1" FontSize="12" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding Dashboard.AssemblyStorageSlotsSummary}" />
+                                                    </Grid>
+                                                    <ItemsControl ItemsSource="{Binding Dashboard.AssemblyStorageSlots}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:AssemblySlotItem" x:CompileBindings="False">
+                                                                <Border Classes="pc-slot-row">
+                                                                    <Grid ColumnDefinitions="210,*,210,Auto" ColumnSpacing="8">
+                                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="{Binding SlotLabel}" />
+                                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="{Binding Placeholder}"
+                                                                                  ItemsSource="{Binding Options}"
+                                                                                  SelectedItem="{Binding SelectedComponent}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="Инв. № (нет своб.)"
+                                                                                  ItemsSource="{Binding AvailableUnits}"
+                                                                                  SelectedItem="{Binding SelectedUnit}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <Button Grid.Column="3" Classes="mini-btn" Content="×"
+                                                                                IsVisible="{Binding CanRemove}"
+                                                                                Command="{Binding RemoveCommand}" />
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Classes="pc-section-card">
+                                                <StackPanel Spacing="6">
+                                                    <Grid ColumnDefinitions="*,Auto">
+                                                        <TextBlock Grid.Column="0" FontSize="12" FontWeight="SemiBold" Foreground="#55627A" Text="Оперативная память (по слотам платы)" />
+                                                        <TextBlock Grid.Column="1" FontSize="12" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding Dashboard.AssemblyRamSlotsSummary}" />
+                                                    </Grid>
+                                                    <ItemsControl ItemsSource="{Binding Dashboard.AssemblyRamSlots}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:AssemblySlotItem" x:CompileBindings="False">
+                                                                <Border Classes="pc-slot-row">
+                                                                    <Grid ColumnDefinitions="142,*,210,Auto" ColumnSpacing="8">
+                                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="{Binding SlotLabel}" />
+                                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="{Binding Placeholder}"
+                                                                                  ItemsSource="{Binding Options}"
+                                                                                  SelectedItem="{Binding SelectedComponent}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="Инв. № (нет своб.)"
+                                                                                  ItemsSource="{Binding AvailableUnits}"
+                                                                                  SelectedItem="{Binding SelectedUnit}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <Button Grid.Column="3" Classes="mini-btn" Content="×"
+                                                                                IsVisible="{Binding CanRemove}"
+                                                                                Command="{Binding RemoveCommand}" />
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Classes="pc-section-card">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnDefinitions="*,Auto">
+                                                        <TextBlock Grid.Column="0" FontSize="12" FontWeight="SemiBold" Foreground="#55627A" Text="Видеокарты (по каждому PCI-слоту материнской платы)" />
+                                                        <TextBlock Grid.Column="1" FontSize="12" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding Dashboard.AssemblyGpuSlotsSummary}" />
+                                                    </Grid>
+                                                    <ItemsControl ItemsSource="{Binding Dashboard.AssemblyGpuSlots}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:AssemblySlotItem" x:CompileBindings="False">
+                                                                <Border Classes="pc-slot-row">
+                                                                    <Grid ColumnDefinitions="210,*,210,Auto" ColumnSpacing="8">
+                                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="{Binding SlotLabel}" />
+                                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="{Binding Placeholder}"
+                                                                                  ItemsSource="{Binding Options}"
+                                                                                  SelectedItem="{Binding SelectedComponent}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                                                                  PlaceholderText="Инв. № (нет своб.)"
+                                                                                  ItemsSource="{Binding AvailableUnits}"
+                                                                                  SelectedItem="{Binding SelectedUnit}">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                        <Button Grid.Column="3" Classes="mini-btn" Content="×"
+                                                                                IsVisible="{Binding CanRemove}"
+                                                                                Command="{Binding RemoveCommand}" />
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+
+                                                    <Border Background="#FFFFFF" CornerRadius="10" Padding="10"
+                                                            IsVisible="{Binding Dashboard.HasGpuPortSlots}">
+                                                        <StackPanel Spacing="6">
+                                                            <Grid ColumnDefinitions="*,Auto">
+                                                                <TextBlock Grid.Column="0" FontSize="12" FontWeight="SemiBold" Foreground="#141C2B"
+                                                                           Text="Видеопорты установленных видеокарт и подключение мониторов" />
+                                                                <TextBlock Grid.Column="1" FontSize="12" FontWeight="SemiBold" Foreground="#55627A"
+                                                                           Text="{Binding Dashboard.AssemblyGpuPortsSummary}" />
+                                                            </Grid>
+                                                            <ItemsControl ItemsSource="{Binding Dashboard.AssemblyGpuPortSlots}">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate x:DataType="vm:GpuPortMonitorSlotItem" x:CompileBindings="False">
+                                                                        <Border Background="#F7F9FC" CornerRadius="8" Padding="8,6">
+                                                                            <Grid ColumnDefinitions="190,*,210,90,Auto" ColumnSpacing="8">
+                                                                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding PortLabel}" />
+                                                                                    <TextBlock FontSize="10" Foreground="#55627A" TextTrimming="CharacterEllipsis" Text="{Binding GpuDisplayName}" />
+                                                                                </StackPanel>
+                                                                                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                                                                          PlaceholderText="{Binding Placeholder}"
+                                                                                          ItemsSource="{Binding MonitorOptions}"
+                                                                                          SelectedItem="{Binding SelectedMonitor}">
+                                                                                    <ComboBox.ItemTemplate>
+                                                                                        <DataTemplate x:DataType="models:DocumentComponentEntry">
+                                                                                            <TextBlock Text="{Binding DisplayName}" />
+                                                                                        </DataTemplate>
+                                                                                    </ComboBox.ItemTemplate>
+                                                                                </ComboBox>
+                                                                                <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                                                                          PlaceholderText="Инв. № (нет своб.)"
+                                                                                          ItemsSource="{Binding AvailableUnits}"
+                                                                                          SelectedItem="{Binding SelectedUnit}">
+                                                                                    <ComboBox.ItemTemplate>
+                                                                                        <DataTemplate x:DataType="vm:ComponentUnitItem">
+                                                                                            <TextBlock Text="{Binding InventoryNumber}" />
+                                                                                        </DataTemplate>
+                                                                                    </ComboBox.ItemTemplate>
+                                                                                </ComboBox>
+                                                                                <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="11" Foreground="#55627A" Text="{Binding StatusLabel}" />
+                                                                                <Button Grid.Column="4" Classes="mini-btn" Content="×" Command="{Binding ClearMonitorCommand}" />
+                                                                            </Grid>
+                                                                        </Border>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Classes="pc-section-card">
+                                                <StackPanel Spacing="6">
+                                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#55627A" Text="Периферия" />
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="MOU: Мышь" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="MOU: Мышь"
+                                                                  ItemsSource="{Binding Dashboard.DocumentMice}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyMouse}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailableMouseUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyMouseUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                    <Grid ColumnDefinitions="150,*,210" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="#55627A" Text="KEY: Клавиатура" />
+                                                        <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="KEY: Клавиатура"
+                                                                  ItemsSource="{Binding Dashboard.DocumentKeyboards}"
+                                                                  SelectedItem="{Binding Dashboard.AssemblyKeyboard}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="models:DocumentComponentEntry"><TextBlock Text="{Binding DisplayName}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" PlaceholderText="Инв. № (нет своб.)"
+                                                                  ItemsSource="{Binding Dashboard.AvailableKeyboardUnits}"
+                                                                  SelectedItem="{Binding Dashboard.SelectedAssemblyKeyboardUnit}">
+                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:ComponentUnitItem"><TextBlock Text="{Binding InventoryNumber}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding Dashboard.PcCompatibilityMessage}" />
+
+                                            <ItemsControl ItemsSource="{Binding Dashboard.PcCompatibilityLines}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="models:CompatibilityCheckLine">
+                                                        <Grid ColumnDefinitions="140,120,*" ColumnSpacing="8" Margin="0,1">
+                                                            <TextBlock Grid.Column="0" FontSize="11" FontWeight="SemiBold" Text="{Binding Pair}" />
+                                                            <TextBlock Grid.Column="1" FontSize="11" Text="{Binding StatusText}" />
+                                                            <TextBlock Grid.Column="2" FontSize="11" TextWrapping="Wrap" Text="{Binding Details}" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock FontSize="12" Foreground="#55627A"
+                                       Text="Выделите строку и удерживайте Shift + Alt + Delete для запуска списания." />
+                            <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding Dashboard.EquipmentStatusMessage}" />
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Dashboard.EquipmentGroups}" HorizontalAlignment="Stretch">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:EquipmentGroupRow">
+                                <Border Classes="glass-card" Padding="16" HorizontalAlignment="Stretch">
+                                    <Expander Classes="flat-expander" IsExpanded="{Binding IsExpanded}">
+                                        <Expander.Header>
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,8,0">
+                                                <TextBlock Grid.Column="0" FontWeight="SemiBold" Foreground="#141C2B"
+                                                           VerticalAlignment="Center" Text="{Binding TemplateName}" />
+                                                <TextBlock Grid.Column="1" Foreground="#55627A"
+                                                           VerticalAlignment="Center" Text="{Binding SummaryLine}" />
+                                            </Grid>
+                                        </Expander.Header>
+
+                                        <ItemsControl ItemsSource="{Binding ModelSubgroups}" Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:EquipmentModelSubgroup">
+                                                    <Border Classes="model-subgroup-card">
+                                                        <Expander Classes="flat-expander" IsExpanded="{Binding IsExpanded}">
+                                                            <Expander.Header>
+                                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,8,0">
+                                                                    <TextBlock Grid.Column="0" FontWeight="SemiBold" Foreground="#141C2B"
+                                                                               TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding HeaderTitle}" />
+                                                                    <TextBlock Grid.Column="1" Foreground="#55627A"
+                                                                               VerticalAlignment="Center" Text="{Binding CountLabel}" />
+                                                                </Grid>
+                                                            </Expander.Header>
+
+                                                            <StackPanel Spacing="6" Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                                                                <Border Classes="table-header" Padding="12,8" CornerRadius="10" HorizontalAlignment="Stretch">
+                                                                    <Grid ColumnDefinitions="135,110,1.2*,140,130,160,115,120" ColumnSpacing="8">
+                                                                        <TextBlock Grid.Column="0" Classes="col-header" Text="Инв. №" />
+                                                                        <TextBlock Grid.Column="1" Classes="col-header" Text="Серийный №" />
+                                                                        <TextBlock Grid.Column="2" Classes="col-header" Text="Модель" />
+                                                                        <TextBlock Grid.Column="3" Classes="col-header" Text="Корпус" />
+                                                                        <TextBlock Grid.Column="4" Classes="col-header" Text="Кабинет" />
+                                                                        <TextBlock Grid.Column="5" Classes="col-header" Text="Сотрудник" />
+                                                                        <TextBlock Grid.Column="6" Classes="col-header" Text="Состояние" />
+                                                                        <TextBlock Grid.Column="7" Classes="col-header" Text="Неисправность" />
+                                                                    </Grid>
+                                                                </Border>
+
+                                                                <ItemsControl ItemsSource="{Binding Units}" HorizontalAlignment="Stretch">
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate x:DataType="vm:EquipmentUnitDetail" x:CompileBindings="False">
+                                                                            <Border Classes="unit-row-card"
+                                                                                    HorizontalAlignment="Stretch"
+                                                                                    Background="{Binding RowStatusBrush}"
+                                                                                    Opacity="{Binding RowOpacity}">
+                                                                                <Grid x:Name="RowFillHost" HorizontalAlignment="Stretch">
+                                                                                    <Border x:Name="HoldFillBorder"
+                                                                                            HorizontalAlignment="Stretch"
+                                                                                            VerticalAlignment="Stretch"
+                                                                                            Margin="-12,-10"
+                                                                                            CornerRadius="12"
+                                                                                            IsHitTestVisible="False"
+                                                                                            RenderTransformOrigin="0,0.5">
+                                                                                        <Border.RenderTransform>
+                                                                                            <ScaleTransform ScaleX="0" ScaleY="1" />
+                                                                                        </Border.RenderTransform>
+                                                                                        <Border.Background>
+                                                                                            <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                                                                                                <GradientStop Offset="0" Color="#44DBEAFE" />
+                                                                                                <GradientStop Offset="0.55" Color="#5593C5FD" />
+                                                                                                <GradientStop Offset="1" Color="#6660A5FA" />
+                                                                                            </LinearGradientBrush>
+                                                                                        </Border.Background>
+                                                                                    </Border>
+
+                                                                                    <StackPanel Spacing="8" HorizontalAlignment="Stretch">
+                                                                                        <Button Padding="0" Background="Transparent" BorderThickness="0"
+                                                                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                                                IsEnabled="{Binding !IsWriteOffApproved}"
+                                                                                                Command="{Binding $parent[UserControl].DataContext.Dashboard.SelectEquipmentUnitCommand}"
+                                                                                                CommandParameter="{Binding}">
+                                                                                            <Grid ColumnDefinitions="135,110,1.2*,140,130,160,115,120"
+                                                                                                  ColumnSpacing="8" VerticalAlignment="Center">
+                                                                                                <TextBlock Grid.Column="0" FontWeight="SemiBold" Text="{Binding InventoryNumber}" VerticalAlignment="Center" />
+                                                                                                <TextBlock Grid.Column="1" Foreground="#55627A" Text="{Binding SerialNumber}" VerticalAlignment="Center" />
+                                                                                                <TextBlock Grid.Column="2" TextWrapping="Wrap" Text="{Binding ModelName}" VerticalAlignment="Center" />
+
+                                                                                                <ComboBox Grid.Column="3" HorizontalAlignment="Stretch"
+                                                                                                          IsEnabled="{Binding !IsWriteOffApproved}"
+                                                                                                          ItemsSource="{Binding BuildingOptions}"
+                                                                                                          SelectedItem="{Binding Building}" />
+
+                                                                                                <ComboBox Grid.Column="4" HorizontalAlignment="Stretch"
+                                                                                                          IsEnabled="{Binding CanEditRoom}"
+                                                                                                          ItemsSource="{Binding RoomOptions}"
+                                                                                                          SelectedItem="{Binding Room}" />
+
+                                                                                                <ComboBox Grid.Column="5" HorizontalAlignment="Stretch"
+                                                                                                          IsEnabled="{Binding !IsWriteOffApproved}"
+                                                                                                          ItemsSource="{Binding EmployeeOptions}"
+                                                                                                          SelectedItem="{Binding AssignedPerson}" />
+
+                                                                                                <StackPanel Grid.Column="6" VerticalAlignment="Center">
+                                                                                                    <TextBlock Text="{Binding State}" />
+                                                                                                    <TextBlock FontSize="10" Foreground="#B45309" TextWrapping="Wrap"
+                                                                                                               IsVisible="{Binding WriteOffBadge, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                                                                               Text="{Binding WriteOffBadge}" />
+                                                                                                </StackPanel>
+
+                                                                                                <TextBlock Grid.Column="7" TextWrapping="Wrap" Text="{Binding FaultLabel}" VerticalAlignment="Center" />
+                                                                                            </Grid>
+                                                                                        </Button>
+
+                                                                                        <Border Background="#F4F7FC"
+                                                                                                CornerRadius="8"
+                                                                                                Padding="10,6"
+                                                                                                IsVisible="{Binding HasComponentsSummary}">
+                                                                                            <TextBlock FontSize="11"
+                                                                                                       Foreground="#55627A"
+                                                                                                       TextWrapping="Wrap"
+                                                                                                       Text="{Binding ComponentsSummary}" />
+                                                                                        </Border>
+                                                                                    </StackPanel>
+                                                                                </Grid>
+                                                                            </Border>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </StackPanel>
+                                                        </Expander>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Expander>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

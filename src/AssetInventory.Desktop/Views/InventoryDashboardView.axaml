@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             x:Class="AssetInventory.Desktop.Views.InventoryDashboardView"
+             x:DataType="vm:InventoryDashboardViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" Margin="0,0,4,12">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <Border Grid.Column="0" Classes="glass-card" Padding="16" Margin="0,0,8,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="metric-label" Text="ОРГТЕХНИКА (ЕД.)" />
+                        <TextBlock Classes="metric-value" Text="{Binding EquipmentTotal}" />
+                        <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding EquipmentWorkingTotal, StringFormat='Рабочих: {0}'}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Classes="glass-card" Padding="16" Margin="4,0,4,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="metric-label" Text="СЛОМАНО / В РЕМОНТЕ" />
+                        <TextBlock Classes="metric-value" Text="{Binding EquipmentRepairTotal}" />
+                        <TextBlock FontSize="12" Foreground="#55627A" Text="Требуют ТО или салона" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="glass-card" Padding="16" Margin="4,0,4,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="metric-label" Text="КАНЦЕЛЯРИЯ (ОСТАТОК)" />
+                        <TextBlock Classes="metric-value" Text="{Binding StationeryTotalUnits}" />
+                        <TextBlock FontSize="12" Foreground="#55627A" Text="По складам завода" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Classes="glass-card" Padding="16" Margin="8,0,0,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="metric-label" Text="ШАБЛОНОВ" />
+                        <TextBlock Classes="metric-value" Text="{Binding TemplatesTotal}" />
+                        <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding StationeryCriticalCount, StringFormat='Критично: {0}'}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Classes="glass-card" Padding="20">
+                <StackPanel Spacing="8">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B" Text="Навигация по разделам завода" />
+                    <TextBlock FontSize="13" Foreground="#55627A" Text="{Binding StatusMessage}" />
+                    <Border Classes="glass-pill" Padding="12,10">
+                        <TextBlock FontSize="13" Foreground="#141C2B"
+                                   Text="• Оргтехника — сводка, раскрывающиеся списки единиц, состояния и место ремонта." />
+                    </Border>
+                    <Border Classes="glass-pill" Padding="12,10">
+                        <TextBlock FontSize="13" Foreground="#141C2B"
+                                   Text="• Канцелярия — наличие на заводе, остатки, +/- и добавление нового вида бумаги." />
+                    </Border>
+                    <Border Classes="glass-pill" Padding="12,10">
+                        <TextBlock FontSize="13" Foreground="#141C2B"
+                                   Text="• Типы и шаблоны — добавление шаблонов и раскрывающиеся списки по категориям (без зоны/склада)." />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

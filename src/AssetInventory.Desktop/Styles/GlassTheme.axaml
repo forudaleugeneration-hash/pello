@@ -1,0 +1,157 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <LinearGradientBrush x:Key="AiryBackdropBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#E8F1FF" Offset="0.0" />
+            <GradientStop Color="#F5F2FF" Offset="0.52" />
+            <GradientStop Color="#E3F7F4" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="TopLeftGlowBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#667AA6FF" Offset="0.0" />
+            <GradientStop Color="#007AA6FF" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BottomRightGlowBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#5E4FD1C5" Offset="0.0" />
+            <GradientStop Color="#004FD1C5" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#E6FFFFFF" />
+        <SolidColorBrush x:Key="GlassSurfaceHoverBrush" Color="#F8FFFFFF" />
+        <SolidColorBrush x:Key="GlassSubtleBrush" Color="#C8FFFFFF" />
+        <SolidColorBrush x:Key="GlassBorderBrush" Color="#B8FFFFFF" />
+
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#141C2B" />
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#55627A" />
+
+        <BoxShadows x:Key="SoftGlassShadow">0 10 26 -8 #1C1B3A6B, 0 2 6 -1 #1AFFFFFF</BoxShadows>
+        <BoxShadows x:Key="HoverGlassShadow">0 14 32 -8 #26224B8A, 0 4 10 -1 #26FFFFFF</BoxShadows>
+    </Styles.Resources>
+
+    <Style Selector="Border.glass-card">
+        <Setter Property="Background" Value="{StaticResource GlassSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1.2" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="BoxShadow" Value="{StaticResource SoftGlassShadow}" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2" Easing="CubicEaseOut" />
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="Border.glass-pill">
+        <Setter Property="Background" Value="{StaticResource GlassSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+    </Style>
+
+    <Style Selector="Border.table-header">
+        <Setter Property="Background" Value="#88E9F1FC" />
+        <Setter Property="BorderBrush" Value="#B8FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <Style Selector="Border.table-row-card">
+        <Setter Property="Background" Value="#E8FFFFFF" />
+        <Setter Property="BorderBrush" Value="#B8FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="14,11" />
+        <Setter Property="BoxShadow" Value="0 6 18 -10 #1A1B3A6B" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.18" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="Border.table-row-card:pointerover">
+        <Setter Property="Background" Value="#FAF8FF" />
+    </Style>
+
+    <Style Selector="Expander.glass-expander">
+        <Setter Property="Background" Value="#E8FFFFFF" />
+        <Setter Property="BorderBrush" Value="#B8FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <Style Selector="Button.nav-item">
+        <Setter Property="Background" Value="#C8FFFFFF" />
+        <Setter Property="Foreground" Value="#55627A" />
+        <Setter Property="BorderBrush" Value="#B8FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.nav-item:pointerover">
+        <Setter Property="Background" Value="#F4FFFFFF" />
+        <Setter Property="Foreground" Value="#141C2B" />
+    </Style>
+
+    <Style Selector="Button.glass-btn">
+        <Setter Property="Background" Value="#D8FFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="#B8FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.glass-btn:pointerover">
+        <Setter Property="Background" Value="#F8FFFFFF" />
+    </Style>
+
+    <Style Selector="Button.mini-btn">
+        <Setter Property="Background" Value="#E6EEF9" />
+        <Setter Property="Foreground" Value="#141C2B" />
+        <Setter Property="BorderBrush" Value="#C4D4EA" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.mini-btn:pointerover">
+        <Setter Property="Background" Value="#FFFFFF" />
+    </Style>
+
+    <Style Selector="TextBlock.metric-value">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.metric-label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.col-header">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#55627A" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+</Styles>
